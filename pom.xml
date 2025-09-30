@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.cftx</groupId>
+    <artifactId>coverage-count-plugin</artifactId>
+    <version>0.0.1</version>
+    <packaging>maven-plugin</packaging>
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <lombok.version>1.18.24</lombok.version>
+        <slf4j.version>2.0.0</slf4j.version>
+        <logback.version>1.5.8</logback.version>
+        <org.jacoco.core.version>0.8.8</org.jacoco.core.version>
+        <org.eclipse.jgit.version>5.13.0.202109080827-r</org.eclipse.jgit.version>
+        <poi.version>5.2.3</poi.version>
+        <maven-plugin-api.version>3.9.6</maven-plugin-api.version>
+        <maven-project.version>2.2.1</maven-project.version>
+        <maven-plugin-annotations.version>3.10.1</maven-plugin-annotations.version>
+    </properties>
+
+    <dependencies>
+        <!-- 核心：Maven Plugin API -->
+        <dependency>
+            <groupId>org.apache.maven</groupId>
+            <artifactId>maven-plugin-api</artifactId>
+            <version>${maven-plugin-api.version}</version> <!-- 版本可以用你的Maven版本附近的，比如3.8.1也可以 -->
+        </dependency>
+
+        <!-- 提供 MavenProject 类（就是拿模块信息用的） -->
+        <dependency>
+            <groupId>org.apache.maven</groupId>
+            <artifactId>maven-project</artifactId>
+            <version>${maven-project.version}</version> <!-- 注意！maven-project一般2.x就够用 -->
+        </dependency>
+
+        <!-- 可选：如果你用到 @Mojo、@Parameter 注解，需要引这个 -->
+        <dependency>
+            <groupId>org.apache.maven.plugin-tools</groupId>
+            <artifactId>maven-plugin-annotations</artifactId>
+            <version>${maven-plugin-annotations.version}</version> <!-- 插件开发注解支持 -->
+            <scope>provided</scope> <!-- 只编译用，运行时不需要 -->
+        </dependency>
+        <dependency>
+            <groupId>org.jacoco</groupId>
+            <artifactId>org.jacoco.core</artifactId>
+            <version>${org.jacoco.core.version}</version> <!-- 你的 Jacoco 版本 -->
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>${logback.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-core</artifactId>
+            <version>${logback.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.eclipse.jgit</groupId>
+            <artifactId>org.eclipse.jgit</artifactId>
+            <version>${org.eclipse.jgit.version}</version>
+        </dependency>
+        <!-- Apache POI - 用于Excel文件操作 -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+            <version>${poi.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>${poi.version}</version>
+        </dependency>
+    </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-plugin-plugin</artifactId>
+                <version>3.10.1</version> <!-- 或者使用你的 Maven 环境里的版本 -->
+                <configuration>
+                    <goalPrefix>coverage-count-plugin</goalPrefix> <!-- 这里就是简写前缀 -->
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>default-descriptor</id>
+                        <goals>
+                            <goal>descriptor</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+    <distributionManagement>
+        <repository>
+            <id>hrht-release</id>
+            <url>http://124.70.103.19:10616/repository/hrht-release/</url>
+        </repository>
+    </distributionManagement>
+</project>
